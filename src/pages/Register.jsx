@@ -8,9 +8,10 @@ const Register = () => {
     e.preventDefault();
     const form = e.target;
     const name=form.name.value;
+    const photo =form.photo.value;
     const email=form.email.value;
     const password =form.password.value;
-    console.log(name,email,password);
+    console.log(name,photo,email,password);
 
     createUser(email,password).then((result) => {       
       const user = result.user;  
@@ -32,6 +33,9 @@ const Register = () => {
         <form onSubmit={handelRegister}  className="fieldset">
           <label className="label">Name</label>
           <input type="text" className="input" name='name' placeholder="Name" required  />
+
+          <label className="label">Photo URL</label>
+          <input type="text" name='photo'  className="input" placeholder="Photo URL" required />
 
           <label className="label">Email</label>
           <input type="email" className="input" name='email' placeholder="Email" required />
