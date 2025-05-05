@@ -1,0 +1,58 @@
+[
+	{
+		"id": 1,
+		"bill_type": "electricity",
+		"icon": "https://i.ibb.co.com/Rkn2xt9X/images.jpg",
+		"organization": "DESCO",
+		"amount": 1890,
+		"due_date": "2025-05-10T10:00:00.000Z"
+	},
+	{
+		"id": 2,
+		"bill_type": "gas",
+		"icon": "https://i.ibb.co.com/jPk2QxWK/images-1.png",
+		"organization": "Tista",
+		"amount": 1420,
+		"due_date": "2025-05-12T10:00:00.000Z"
+	},
+	{
+		"id": 3,
+		"bill_type": "internet",
+		"icon": "https://i.ibb.co.com/zTpm3yRY/images-2.png",
+		"organization": "Link3",
+		"amount": 1200,
+		"due_date": "2025-05-07T10:00:00.000Z"
+	},
+	{
+		"id": 4,
+		"bill_type": "water",
+		"icon": "https://i.ibb.co.com/qF4Njnvn/images-1.jpg",
+		"organization": "WASA",
+		"amount": 890,
+		"due_date": "2025-05-15T10:00:00.000Z"
+	},
+	{
+		"id": 5,
+		"bill_type": "credit card bill",
+		"icon": "https://i.ibb.co.com/39Y8D2bZ/images-2.jpg",
+		"organization": "City Bank",
+		"amount": 4500,
+		"due_date": "2025-05-09T10:00:00.000Z"
+	},
+	{
+		"id": 6,
+		"bill_type": "University",
+		"icon": "https://i.ibb.co.com/21cHj1jC/DU-logo.jpg",
+		"organization": "Dhaka University",
+		"amount": 3500,
+		"due_date": "2025-05-20T10:00:00.000Z"
+	},
+	{
+		"id": 7,
+		"bill_type": "college",
+		"icon": "https://i.ibb.co.com/3mCHGK8L/Notre-Dame-College-t-shirt-logo-svg.png",
+		"organization": "Notre Dame College",
+		"amount": 3200,
+		"due_date": "2025-05-22T10:00:00.000Z"
+	}
+]
