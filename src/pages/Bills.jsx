@@ -5,7 +5,7 @@ const billsDataPromise = fetch('/billsData.json').then((res)=>res.json());
 
 const Bills = () => {
   const billsData = use(billsDataPromise);
-  console.log(billsData);
+  // console.log(billsData);
   return (
     <div className=' bg-cyan-950 text-white'>
       <h1 className='text-center pt-8 font-bold text-2xl'>My Bills</h1>

@@ -3,7 +3,15 @@ import { Link, NavLink } from 'react-router';
 import { AuthContex } from '../provider/AuthProvider';
 
 const Navbar = () => {
-  const {user} =use(AuthContex);
+  const {user,logOut} =use(AuthContex);
+
+  const handleLogOut =() =>{
+    logOut().then(() => {
+      alert('You Logged Out successfully')
+    }).catch((error) => {
+      console.log(error);
+    });
+  }
   return (
     <div className="navbar bg-indigo-950 shadow-sm text-white">
   <div className="navbar-start">
@@ -32,9 +40,29 @@ const Navbar = () => {
         <li><NavLink to={'/profile'}>Profile</NavLink></li>
     </ul>
   </div>
-  <div className="navbar-end  gap-4">
-    <Link to={'/register'} className="btn btn-primary">Register</Link>
-    <Link to={'login'} className="btn btn-primary">Login</Link>
+
+  <div className="navbar-end  gap-4">   
+    {
+      user ? 
+
+      <div className="dropdown">
+      <div tabIndex={0} role="button" className=" cursor-pointer">
+      <img className='rounded-full ' src="/user.png" alt="" />
+      </div>
+      <ul
+        tabIndex={0}
+        className="text-amber-100  menu menu-sm dropdown-content bg-gray-800 rounded-box  z-1 mt-3 w-52 p-2 right-0 shadow  ">
+        <li><NavLink>Home</NavLink></li>        
+        <li><NavLink>Bills</NavLink></li>        
+        <li><NavLink>Profile</NavLink></li>   
+        <div onClick={handleLogOut}><Link to={'/'} className="btn btn-primary">LogOut</Link></div>  
+           
+      </ul>
+    </div>
+
+       : <div><Link to={'/register'} className="btn btn-primary">Register</Link>
+      <Link to={'/login'} className="btn btn-primary">Login</Link></div>
+    }
   </div>
 </div>
   );

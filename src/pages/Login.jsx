@@ -3,7 +3,8 @@ import { Link } from 'react-router';
 import { AuthContex } from '../provider/AuthProvider';
 
 const Login = () => {
-  const {signIn} = use(AuthContex);
+  const {signIn,user} = use(AuthContex);
+  // console.log(user)
   const handelLogin = (e)=>{
       e.preventDefault();
       const form = e.target;
@@ -13,7 +14,8 @@ const Login = () => {
 
       signIn(email,password).then((result) => {        
         const user = result.user; 
-        console.log(user)      
+        console.log(user)        
+
          
       })
       .catch((error) => {
@@ -26,7 +28,7 @@ const Login = () => {
   return (
     <div>
     <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl text-center m-auto mt-10">
-      <h1 className="text-3xl font-bold">Login now!</h1>
+      <h1 className="text-3xl font-bold">Please Login</h1>
       <form onSubmit={handelLogin} className="card-body">
         <div className="fieldset">
           <label className="label">Email</label>
@@ -36,7 +38,11 @@ const Login = () => {
           <div>
             <a className="link link-hover">Forgot password?</a>
           </div>
-          <button type='submit' className="btn btn-neutral mt-4">Login</button>
+          
+          <button  type='submit' className="btn btn-neutral mt-4">
+            Login
+           
+            </button>
         </div>
         <p>New to this site ? please <Link to='/register' className='text-blue-500 underline'>Register</Link></p>
       </form>

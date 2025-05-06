@@ -6,6 +6,7 @@ import Profile from "../pages/Profile";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
 import SingleBills from "../pages/SingleBills";
+import PrivateRoute from "../provider/PrivateRoute";
 
 export const router = createBrowserRouter([
   {
@@ -13,11 +14,20 @@ export const router = createBrowserRouter([
     Component: HomeLayout,
     children: [
       { path: "/", Component: Home},
-      { path: "/bills", Component: Bills},
+      { path: "/bills", element 
+               : <PrivateRoute>
+                  <Bills></Bills>
+               </PrivateRoute> 
+      } ,
+      { path: "/profile", element 
+               : <PrivateRoute>
+                  <Profile></Profile>
+               </PrivateRoute> 
+      } ,
+     
       { path: "/bills/:id", Component: SingleBills,
               loader: () => fetch("/billsData.json"),
-      },
-      { path: "/profile", Component: Profile},
+      },     
       { path: "/login", Component: Login},
       { path: "/register", Component: Register},
     ],
