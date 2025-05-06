@@ -8,7 +8,7 @@ const auth=getAuth(app);
 const AuthProvider = ({children}) => {
   const [user,setUser] =useState(null);
   const [loading,setLoading] = useState(true);
-  // console.log(loading)
+  console.log(loading,user)
   
 
   const createUser= (email,password) =>{
@@ -21,6 +21,9 @@ const AuthProvider = ({children}) => {
   const logOut =() =>{
     return signOut(auth);
   };
+  const updateUser = (updateData)=>{
+    return updataProfile(auth.currentUser, updateData);
+  }
 
   
   useEffect(() =>{
@@ -41,6 +44,7 @@ const AuthProvider = ({children}) => {
     logOut,
     loading,
     setLoading,
+    updateUser,
   };
   return <AuthContex value={authData}> {children}</AuthContex>
 };

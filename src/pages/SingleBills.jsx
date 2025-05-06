@@ -6,7 +6,7 @@ import BillsDetails from '../components/BillsDetails';
 const SingleBills = () => {
   const data= useLoaderData();
   const {id} = useParams();
-  console.log(data,id)
+  // console.log(data,id)
   const [singleBills, setSingleBills] = useState([]); 
 
  useEffect(() =>{

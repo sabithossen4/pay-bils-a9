@@ -1,13 +1,16 @@
 import React, { use, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContex } from '../provider/AuthProvider';
+import toast from 'react-hot-toast';
 
 const Login = () => {
-  const [error,setError] = useState("");
+  
   const {signIn} = use(AuthContex);
   // console.log(user)
 
-  
+  const [emailError,setEmailError] = useState("");
+
+ 
 
   const location = useLocation();
   console.log(location);
@@ -21,16 +24,32 @@ const Login = () => {
       const password =form.password.value;
       // console.log(email,password);
 
+      if(password.length<6){
+        setEmailError('Password should be more 5 character');
+        return;
+      }
+      if(!/[A-Z]/.test(password)){
+        setEmailError('Password must 1 uppercase letter.');
+        return;
+      }
+      if(!/[a-z]/.test(password)){
+        setEmailError('Password must 1 lowercase letter.');
+        return;
+      }
+     
+      else{setEmailError("");}
+
       signIn(email,password).then((result) => {        
         const user = result.user; 
         console.log(user);           
-       navigate(`${location.state? location.state : "/"}`);   
+       navigate(`${location.state? location.state : "/"}`); 
+       toast.success("Login Successfully")  
       })
       .catch((error) => {
         const errorCode = error.code;
         const errorMessage = error.message;
-        // alert(errorCode,errorMessage)
-        setError(errorCode)
+         // setError(errorCode)
+         toast.error(errorCode);
       });
   }
 
@@ -48,8 +67,8 @@ const Login = () => {
             <a className="link link-hover">Forgot password?</a>
           </div>
           {
-            error && <p className='text-red-400'>{error}</p> 
-           }
+            emailError && <p className='text-red-500 font-bold'>{emailError}</p>
+          }
           
           <button  type='submit' className="btn btn-neutral mt-4">
             Login

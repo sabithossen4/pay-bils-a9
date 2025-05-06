@@ -1,15 +1,17 @@
 import React, { use } from 'react';
 import { Link, NavLink } from 'react-router';
 import { AuthContex } from '../provider/AuthProvider';
+import toast from 'react-hot-toast';
+
 
 const Navbar = () => {
   const {user,logOut} =use(AuthContex);
 
   const handleLogOut =() =>{
     logOut().then(() => {
-      alert('You Logged Out successfully')
+      toast.error('LogOut Succesfully')
     }).catch((error) => {
-      console.log(error);
+      toast.error(error);
     });
   }
   return (
@@ -47,13 +49,20 @@ const Navbar = () => {
 
       <div className="dropdown">
       <div tabIndex={0} role="button" className=" cursor-pointer">
-      <img className='rounded-full ' src="/user.png" alt="" />
+      
+      {
+        user.photoURL ? <img className='rounded-full ' src={user.photoURL} alt="" /> : <img className='rounded-full ' src="/user.png" alt="" />
+      }
+      <img src={`${user? user.photoURL : <img className='rounded-full ' src="/user.png" alt=""/>
+
+      }`}/>
+
       </div>
       <ul
         tabIndex={0}
         className="text-amber-100  menu menu-sm dropdown-content bg-gray-800 rounded-box  z-1 mt-3 w-52 p-2 right-0 shadow  ">
-        <li><NavLink>Home</NavLink></li>        
-        <li><NavLink>Bills</NavLink></li>        
+        <li><NavLink>{user && user.displayName}</NavLink></li>        
+        <li><NavLink>{user && user.email}</NavLink></li>        
         <li><NavLink>Profile</NavLink></li>   
         <div onClick={handleLogOut}><Link to={'/'} className="btn btn-primary">LogOut</Link></div>  
            

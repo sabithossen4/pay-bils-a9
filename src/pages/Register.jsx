@@ -1,9 +1,15 @@
 import React, { use, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContex } from '../provider/AuthProvider';
+import toast from 'react-hot-toast';
 
 const Register = () => {
   const [emailError,setEmailError] = useState("");
+  
+  const location = useLocation();
+  // console.log(location);
+
+  const navigate = useNavigate();
  
 
   const {createUser,setUser} = use(AuthContex);
@@ -16,8 +22,16 @@ const Register = () => {
     const password =form.password.value;
     console.log(name,photo,email,password);
 
-    if(password.length<6 || !/[A-Z]/.test(password) || !/[a-b]/.test(password)){
+    if(password.length<6){
       setEmailError('Password should be more 5 character');
+      return;
+    }
+     if(!/[a-z]/.test(password)){
+      setEmailError('Password must 1 uppercase letter.');
+      return;
+    }
+     if(!/[A-Z]/.test(password)){
+      setEmailError('Password must 1 lowercase letter.');
       return;
     }
    
@@ -25,13 +39,20 @@ const Register = () => {
 
     createUser(email,password).then((result) => {       
       const user = result.user;  
-      console.log(user)   
-      setUser(user) 
+      // console.log(user);
+      navigate(`${location.state? location.state : "/"}`);  
+      updateUser({displayName: name,photoURL:photo}).then(() => {
+        setUser({...user,displayName: name,photoURL:photo});
+        toast.success("Register Successfully");
+      }).catch((error) =>{
+        console.log(error);
+        setUser(user)
+      });
     })
     .catch((error) => {
       const errorCode = error.code;
       const errorMessage = error.message;
-      alert(errorMessage,errorCode);
+      toast.error(errorCode,errorMessage);
 });
 };
   return (
