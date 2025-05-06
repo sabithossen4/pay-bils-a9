@@ -1,8 +1,11 @@
-import React, { use } from 'react';
+import React, { use, useState } from 'react';
 import { Link } from 'react-router';
 import { AuthContex } from '../provider/AuthProvider';
 
 const Register = () => {
+  const [emailError,setEmailError] = useState("");
+ 
+
   const {createUser,setUser} = use(AuthContex);
   const handelRegister = (e)=>{
     e.preventDefault();
@@ -12,6 +15,13 @@ const Register = () => {
     const email=form.email.value;
     const password =form.password.value;
     console.log(name,photo,email,password);
+
+    if(password.length<6 || !/[A-Z]/.test(password) || !/[a-b]/.test(password)){
+      setEmailError('Password should be more 5 character');
+      return;
+    }
+   
+    else{setEmailError("");}
 
     createUser(email,password).then((result) => {       
       const user = result.user;  
@@ -39,9 +49,13 @@ const Register = () => {
 
           <label className="label">Email</label>
           <input type="email" className="input" name='email' placeholder="Email" required />
+        
 
           <label className="label">Password</label>
           <input type="password" className="input" name='password' placeholder="Password" required />
+          {
+            emailError && <p className='text-red-500 font-bold'>{emailError}</p>
+          }
           <div>            
           </div>
           <button type='submit' className="btn btn-neutral mt-4">Register</button>

@@ -3,9 +3,11 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContex } from '../provider/AuthProvider';
 
 const Login = () => {
-  const [error,setError] = useState();
+  const [error,setError] = useState("");
   const {signIn} = use(AuthContex);
   // console.log(user)
+
+  
 
   const location = useLocation();
   console.log(location);
@@ -27,7 +29,8 @@ const Login = () => {
       .catch((error) => {
         const errorCode = error.code;
         const errorMessage = error.message;
-        alert(errorCode,errorMessage)
+        // alert(errorCode,errorMessage)
+        setError(errorCode)
       });
   }
 
@@ -44,6 +47,9 @@ const Login = () => {
           <div>
             <a className="link link-hover">Forgot password?</a>
           </div>
+          {
+            error && <p className='text-red-400'>{error}</p> 
+           }
           
           <button  type='submit' className="btn btn-neutral mt-4">
             Login
