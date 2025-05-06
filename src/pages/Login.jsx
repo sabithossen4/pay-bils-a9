@@ -1,22 +1,28 @@
-import React, { use } from 'react';
-import { Link } from 'react-router';
+import React, { use, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContex } from '../provider/AuthProvider';
 
 const Login = () => {
-  const {signIn,user} = use(AuthContex);
+  const [error,setError] = useState();
+  const {signIn} = use(AuthContex);
   // console.log(user)
+
+  const location = useLocation();
+  console.log(location);
+
+  const navigate = useNavigate();
+
   const handelLogin = (e)=>{
       e.preventDefault();
       const form = e.target;
       const email=form.email.value;
       const password =form.password.value;
-      console.log(email,password);
+      // console.log(email,password);
 
       signIn(email,password).then((result) => {        
         const user = result.user; 
-        console.log(user)        
-
-         
+        console.log(user);           
+       navigate(`${location.state? location.state : "/"}`);   
       })
       .catch((error) => {
         const errorCode = error.code;

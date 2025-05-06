@@ -1,11 +1,13 @@
 import React, { use } from 'react';
 import { AuthContex } from './AuthProvider';
-import { Navigate } from 'react-router';
+import { Navigate, useLocation } from 'react-router';
 import Loading from '../pages/loading';
 
 const PrivateRoute = ({children}) => {
   const {user,loading} = use(AuthContex);
-  console.log(user);
+  // console.log(user);
+  const location = useLocation();
+  // console.log(location)
   
   if(loading) {
     return <Loading></Loading>;
@@ -14,7 +16,7 @@ const PrivateRoute = ({children}) => {
   if (user && user?.email) {
     return children;
   }
-  return <Navigate to="/login"></Navigate>
+  return <Navigate state={location.pathname} to="/login"></Navigate>
   
 };
 
