@@ -5,7 +5,7 @@ import toast from 'react-hot-toast';
 
 
 const Navbar = () => {
-  const {user,logOut} =use(AuthContex);
+  const {user,logOut,balance} =use(AuthContex);
 
   const handleLogOut =() =>{
     logOut().then(() => {
@@ -30,7 +30,7 @@ const Navbar = () => {
       </ul>
     </div>
     <a className="btn btn-ghost text-xl">Pay Bills</a>
-    <a className="btn btn-ghost text-xl">{user && user.email}</a>
+    {/* <a className="btn btn-ghost text-xl">{user && user.email}</a> */}
     
 
     
@@ -63,7 +63,7 @@ const Navbar = () => {
         className="text-amber-100  menu menu-sm dropdown-content bg-gray-800 rounded-box  z-1 mt-3 w-52 p-2 right-0 shadow  ">
         <li><NavLink>{user && user.displayName}</NavLink></li>        
         <li><NavLink>{user && user.email}</NavLink></li>        
-        <li><NavLink>10,000 /-</NavLink></li>   
+        <li><NavLink>{balance} /-</NavLink></li>   
         <div onClick={handleLogOut}><Link to={'/'} className="cursor-pointer px-3">LogOut</Link></div>  
            
       </ul>

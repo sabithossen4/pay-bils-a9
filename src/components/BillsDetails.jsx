@@ -1,19 +1,41 @@
-import React from 'react';
-import { Link } from 'react-router';
+import React, { use, useState } from 'react';
+import { AuthContex } from '../provider/AuthProvider';
+import toast from 'react-hot-toast';
+
 
 const BillsDetails = ({bills}) => {
   const {icon,organization,bill_type,amount,due_date} = bills;
-  return (
-    <div className='bg-indigo-800'>
+  const {balance,setBalance} =use(AuthContex);
+  const [isPaid,setIsPaid] =useState(false);
+
+  const handelPayBills = () =>{
+
+    if(isPaid){
+      toast.error('Already Bills Paid ');
       
-      <div className='flex  px-4  justify-around items-center w-8/12 mx-auto text-center py-20'>
-        <img className='w-[200px]' src={icon} alt="" />
-        <div className='text-left text-amber-50'>
-        <h1>{organization}</h1>
-        <h1>  {bill_type}</h1>
-        <h1>Amount: <span >{amount}</span></h1>
-        <h1>Due-date : {due_date}</h1>
-        <Link><button className='btn btn-primary'>See Details</button></Link>
+      return;
+    }
+
+    if(balance>= amount){
+      setBalance(balance-amount);
+      setIsPaid(true);
+      toast.success('Bills paid successfully');
+    }
+    else{
+      toast.error('balance nai')
+    }
+  }
+  return (
+    <div className='bg-orange-100'>
+      
+      <div className='flex  px-4  justify-center gap-12 items-center w-8/12 mx-auto text-center py-20 min-h-[calc(100vh-100px)]'>
+        <img className='w-[350px] bg-base-200 p-20' src={icon} alt="" />
+        <div className='text-left text-black'>
+        <h1 className='text-2xl '>{organization}</h1>
+        <h1 className='py-4'> Bill type :  {bill_type}</h1>
+        <h1>Amount: <span className='font-bold' >{amount}</span></h1>
+        <h1 className='py-4'>Due-date : {due_date}</h1>
+        <button onClick={handelPayBills} className='btn btn-primary' disabled={isPaid}>Pay Bills</button>
         </div>
       </div>
     </div>
