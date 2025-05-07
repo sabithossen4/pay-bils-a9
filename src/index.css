@@ -4,5 +4,5 @@
   themes: light --default;
 }
 .active{
-  text-decoration: underline;
+  color: blue;
 }

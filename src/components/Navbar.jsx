@@ -61,10 +61,10 @@ const Navbar = () => {
       <ul
         tabIndex={0}
         className="text-amber-100  menu menu-sm dropdown-content bg-gray-800 rounded-box  z-1 mt-3 w-52 p-2 right-0 shadow  ">
-        <li><NavLink>{user && user.displayName}</NavLink></li>        
-        <li><NavLink>{user && user.email}</NavLink></li>        
-        <li><NavLink>{balance} /-</NavLink></li>   
-        <div onClick={handleLogOut}><Link to={'/'} className="cursor-pointer px-3">LogOut</Link></div>  
+        <li>{user && user.displayName}</li>        
+        <li>{user && user.email}</li>        
+        <li>{balance} /-</li>   
+        <div onClick={handleLogOut}><Link to={'/'} className="cursor-pointer px-3 hover:bg-gray-500">LogOut</Link></div>  
            
       </ul>
     </div>

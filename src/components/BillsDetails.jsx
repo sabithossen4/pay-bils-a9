@@ -1,16 +1,22 @@
 import React, { use, useState } from 'react';
 import { AuthContex } from '../provider/AuthProvider';
 import toast from 'react-hot-toast';
+import { useLocation, useNavigate } from 'react-router';
 
 
 const BillsDetails = ({bills}) => {
   const {icon,organization,bill_type,amount,due_date} = bills;
-  const {balance,setBalance} =use(AuthContex);
+  const {balance,setBalance,paidBills,setPaidBills} =use(AuthContex);
   const [isPaid,setIsPaid] =useState(false);
+
+  const location = useLocation();
+  // console.log(location);
+
+  const navigate = useNavigate();
 
   const handelPayBills = () =>{
 
-    if(isPaid){
+    if(isPaid || paidBills.includes(bills.id)){
       toast.error('Already Bills Paid ');
       
       return;
@@ -19,6 +25,8 @@ const BillsDetails = ({bills}) => {
     if(balance>= amount){
       setBalance(balance-amount);
       setIsPaid(true);
+      setPaidBills([...paidBills, bills.id])
+      navigate(`${location.state? location.state : "/bills"}`);
       toast.success('Bills paid successfully');
     }
     else{
@@ -36,6 +44,7 @@ const BillsDetails = ({bills}) => {
         <h1>Amount: <span className='font-bold' >{amount}</span></h1>
         <h1 className='py-4'>Due-date : {due_date}</h1>
         <button onClick={handelPayBills} className='btn btn-primary' disabled={isPaid}>Pay Bills</button>
+        
         </div>
       </div>
     </div>

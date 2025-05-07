@@ -15,6 +15,7 @@ const AuthProvider = ({children}) => {
   // console.log(loading,user)
 
   const [balance,setBalance] = useState(10000);
+  const [paidBills, setPaidBills] = useState([]);
   
 
   const createUser= (email,password) =>{
@@ -59,6 +60,8 @@ const AuthProvider = ({children}) => {
     googleSignIn,
     balance,
     setBalance,
+    paidBills,
+    setPaidBills,
   };
   return <AuthContex value={authData}> {children}</AuthContex>
 };

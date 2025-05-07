@@ -76,7 +76,7 @@ const Profile = () => {
 
                   <div></div>
                   <button type="submit" className="btn btn-neutral mt-4">
-                    Submit
+                  Update Information
                   </button>
                 </form>
               </div>
