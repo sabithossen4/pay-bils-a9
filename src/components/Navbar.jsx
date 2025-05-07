@@ -63,8 +63,8 @@ const Navbar = () => {
         className="text-amber-100  menu menu-sm dropdown-content bg-gray-800 rounded-box  z-1 mt-3 w-52 p-2 right-0 shadow  ">
         <li><NavLink>{user && user.displayName}</NavLink></li>        
         <li><NavLink>{user && user.email}</NavLink></li>        
-        <li><NavLink>10,000</NavLink></li>   
-        <div onClick={handleLogOut}><Link to={'/'} className="btn btn-primary">LogOut</Link></div>  
+        <li><NavLink>10,000 /-</NavLink></li>   
+        <div onClick={handleLogOut}><Link to={'/'} className="cursor-pointer px-3">LogOut</Link></div>  
            
       </ul>
     </div>

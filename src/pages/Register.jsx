@@ -79,7 +79,7 @@ const handelGoogleLogin = () =>{
           <input type="text" className="input" name='name' placeholder="Name" required  />
 
           <label className="label">Photo URL</label>
-          <input type="text" name='photo'  className="input" placeholder="Photo URL" />
+          <input type="text" name='photo'  className="input" placeholder="Photo URL" required />
 
           <label className="label">Email</label>
           <input type="email" className="input" name='email' placeholder="Email" required />

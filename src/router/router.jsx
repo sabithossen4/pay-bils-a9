@@ -7,6 +7,7 @@ import Login from "../pages/Login";
 import Register from "../pages/Register";
 import SingleBills from "../pages/SingleBills";
 import PrivateRoute from "../provider/PrivateRoute";
+import Loading from "../pages/loading";
 
 export const router = createBrowserRouter([
   {
@@ -27,6 +28,7 @@ export const router = createBrowserRouter([
      
       { path: "/bills/:id", Component: SingleBills,
               loader: () => fetch("/billsData.json"),
+              hydrateFallbackElement: <Loading></Loading>,
       },     
       { path: "/login", Component: Login},
       { path: "/register", Component: Register},
