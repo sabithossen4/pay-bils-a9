@@ -50,11 +50,11 @@ const Navbar = () => {
       <div className="dropdown">
       <div tabIndex={0} role="button" className=" cursor-pointer">
       
-      {
-        user.photoURL ? <img className='rounded-full ' src={user.photoURL} alt="" /> : <img className='rounded-full ' src="/user.png" alt="" />
-      }
-      <img src={`${user? user.photoURL : <img className='rounded-full ' src="/user.png" alt=""/>
+      {/* {
+        user.photoURL ? <img className='rounded-full max-w-[60px] ' src={user.photoURL} alt="" /> : <img className='rounded-full ' src="/user.png" alt="" />
+      } */}
 
+      <img className='rounded-full max-w-[50px] ' src={`${user.photoURL? user.photoURL : '/user.png'
       }`}/>
 
       </div>
@@ -63,7 +63,7 @@ const Navbar = () => {
         className="text-amber-100  menu menu-sm dropdown-content bg-gray-800 rounded-box  z-1 mt-3 w-52 p-2 right-0 shadow  ">
         <li><NavLink>{user && user.displayName}</NavLink></li>        
         <li><NavLink>{user && user.email}</NavLink></li>        
-        <li><NavLink>Profile</NavLink></li>   
+        <li><NavLink>10,000</NavLink></li>   
         <div onClick={handleLogOut}><Link to={'/'} className="btn btn-primary">LogOut</Link></div>  
            
       </ul>
