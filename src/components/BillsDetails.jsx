@@ -37,7 +37,7 @@ const BillsDetails = ({bills}) => {
   return (
     <div className='bg-orange-100'>
       
-      <div className='flex  px-4  justify-center gap-12 items-center w-8/12 mx-auto text-center py-20 min-h-[calc(100vh-100px)]'>
+      <div className='flex  px-4  justify-center gap-12 items-center w-8/12 mx-auto text-center py-20 min-h-screen'>
         <img className='w-[350px] bg-base-200 p-20' src={icon} alt="" />
         <div className='text-left text-black'>
         <h1 className='text-2xl '>{organization}</h1>

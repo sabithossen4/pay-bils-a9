@@ -34,7 +34,7 @@ const Profile = () => {
     }
 
   return (
-    <div className="flex justify-center items-center min-h-[calc(100vh-100px)] bg-cyan-950">      
+    <div className="flex justify-center items-center min-h-screen bg-cyan-950">      
         <div className="relative">
           <div className="max-w-full">
               <img
@@ -76,7 +76,7 @@ const Profile = () => {
 
                   <div></div>
                   <button type="submit" className="btn btn-neutral mt-4">
-                  Update Information
+                 Submit
                   </button>
                 </form>
               </div>

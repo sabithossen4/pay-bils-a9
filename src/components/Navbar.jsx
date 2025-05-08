@@ -24,9 +24,9 @@ const Navbar = () => {
       <ul
         tabIndex={0}
         className="text-black  menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-        <li><NavLink>Home</NavLink></li>        
-        <li><NavLink>Bills</NavLink></li>        
-        <li><NavLink>Profile</NavLink></li>      
+        <li><NavLink to={'/'}>Home</NavLink></li>        
+        <li><NavLink to={'/bills'}>Bills</NavLink></li>        
+        <li><NavLink to={'/profile'}>Profile</NavLink></li>      
       </ul>
     </div>
     <a className="btn btn-ghost text-xl">Pay Bills</a>
@@ -35,7 +35,7 @@ const Navbar = () => {
 
     
   </div>
-  <div className="navbar-center  lg:flex">
+  <div className="navbar-center hidden lg:flex">
     <ul className="menu menu-horizontal px-1">
         <li><NavLink to={'/'}>Home</NavLink></li>        
         <li><NavLink to={'/bills'}>Bills</NavLink></li>        
