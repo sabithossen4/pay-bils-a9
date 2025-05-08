@@ -1,14 +1,19 @@
-import React, { use, useState } from "react";
+import React, { use, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContex } from "../provider/AuthProvider";
 import { toast } from "react-toastify";
+import { getAuth, sendPasswordResetEmail } from "firebase/auth";
+// import { auth} from "../provider/AuthProvider"
 
 
+
+const auth =getAuth();
 const Login = () => {
   const { signIn,googleSignIn } = use(AuthContex);
   // console.log(user)
 
   const [emailError, setEmailError] = useState("");
+  const emailRef = useRef();
 
   const location = useLocation();
   // console.log(location);
@@ -64,6 +69,22 @@ const Login = () => {
     })
   }
 
+
+  const handleForgetPassword = () => {
+    console.log(emailRef.current.value);
+    const email = emailRef.current.value;
+
+    setEmailError('');
+
+    sendPasswordResetEmail(auth, email)
+    .then(() =>{
+      toast.info('A password reset email is sent. Please check your email.')
+    })
+    .catch(error =>{
+      setEmailError(error.message)
+    })
+  }
+
   return (
     <div>
       <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl text-center m-auto mt-10">
@@ -74,6 +95,7 @@ const Login = () => {
             <input
               type="email"
               name="email"
+              ref={emailRef}
               className="input"
               placeholder="Email"
               required
@@ -86,7 +108,7 @@ const Login = () => {
               placeholder="Password"
               aria-required
             />
-            <div>
+            <div onClick={handleForgetPassword}>
               <a className="link link-hover">Forgot password?</a>
             </div>
             {emailError && (

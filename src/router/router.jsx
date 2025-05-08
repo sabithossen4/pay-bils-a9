@@ -8,11 +8,13 @@ import Register from "../pages/Register";
 import SingleBills from "../pages/SingleBills";
 import PrivateRoute from "../provider/PrivateRoute";
 import Loading from "../pages/loading";
+import ErrorPage from "../pages/ErrorPage";
 
 export const router = createBrowserRouter([
   {
     path: "/",
     Component: HomeLayout,
+    errorElement: <ErrorPage></ErrorPage>,
     children: [
       { path: "/", Component: Home},
       { path: "/bills", element 

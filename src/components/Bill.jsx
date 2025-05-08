@@ -17,7 +17,7 @@ const Bill = ({bill}) => {
         <h1>Amount: {amount}</h1>
         <h1>Due-date : {due_date}</h1>
         <Link to={`/bills/${id}`}><button className='btn btn-primary'>See Details</button></Link>
-        <h1><h1>{isPaid && <span>✅</span>}</h1></h1>
+        <h1>{isPaid && <span>✅</span>}</h1>
       </div>
     </div>
   );

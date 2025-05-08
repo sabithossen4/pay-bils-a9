@@ -13,7 +13,7 @@ const Profile = () => {
   const navigate = useNavigate();
 
     const handelProfileUpdate = (e) =>{
-      // e.preventDefault();
+      e.preventDefault();
     const form = e.target;
     const name=form.name.value;
     const photo =form.photo.value;  
