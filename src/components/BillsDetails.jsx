@@ -1,7 +1,7 @@
 import React, { use, useState } from 'react';
 import { AuthContex } from '../provider/AuthProvider';
-import toast from 'react-hot-toast';
 import { useLocation, useNavigate } from 'react-router';
+import { toast } from 'react-toastify';
 
 
 const BillsDetails = ({bills}) => {
@@ -17,7 +17,7 @@ const BillsDetails = ({bills}) => {
   const handelPayBills = () =>{
 
     if(isPaid || paidBills.includes(bills.id)){
-      toast.error('Already Bills Paid ');
+      toast.warning('Already Bills Paid ');
       
       return;
     }
@@ -33,6 +33,7 @@ const BillsDetails = ({bills}) => {
       toast.error('balance nai')
     }
   }
+  console.log(isPaid)
   return (
     <div className='bg-orange-100'>
       
@@ -41,9 +42,9 @@ const BillsDetails = ({bills}) => {
         <div className='text-left text-black'>
         <h1 className='text-2xl '>{organization}</h1>
         <h1 className='py-4'> Bill type :  {bill_type}</h1>
-        <h1>Amount: <span className='font-bold' >{amount}</span></h1>
+        <h1>Amount: <span className='font-bold' >{amount} BDT</span></h1>
         <h1 className='py-4'>Due-date : {due_date}</h1>
-        <button onClick={handelPayBills} className='btn btn-primary' disabled={isPaid}>Pay Bills</button>
+        <button onClick={handelPayBills} className='btn btn-primary' disabled={isPaid || paidBills.includes(bills.id)}>Pay Bills</button>
         
         </div>
       </div>

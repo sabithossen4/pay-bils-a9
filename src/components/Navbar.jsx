@@ -1,7 +1,7 @@
 import React, { use } from 'react';
 import { Link, NavLink } from 'react-router';
 import { AuthContex } from '../provider/AuthProvider';
-import toast from 'react-hot-toast';
+import { toast } from 'react-toastify';
 
 
 const Navbar = () => {

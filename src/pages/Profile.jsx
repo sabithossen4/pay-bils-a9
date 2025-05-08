@@ -1,8 +1,8 @@
 import React, { use } from "react";
 import { AuthContex } from "../provider/AuthProvider";
 import { GiClick } from "react-icons/gi";
-import toast from "react-hot-toast";
 import { useLocation, useNavigate } from "react-router";
+import { toast } from "react-toastify";
 
 const Profile = () => {
   const { user,updateUser,setUser } = use(AuthContex);
@@ -13,12 +13,12 @@ const Profile = () => {
   const navigate = useNavigate();
 
     const handelProfileUpdate = (e) =>{
-      e.preventDefault();
+      // e.preventDefault();
     const form = e.target;
     const name=form.name.value;
     const photo =form.photo.value;  
     
-    console.log(name,photo);
+    // console.log(name,photo);
 
 
     updateUser({displayName: name,photoURL:photo}).then(() => {
@@ -34,7 +34,7 @@ const Profile = () => {
     }
 
   return (
-    <div className="flex justify-center items-center min-h-[calc(100vh-300px)] bg-cyan-950">      
+    <div className="flex justify-center items-center min-h-[calc(100vh-100px)] bg-cyan-950">      
         <div className="relative">
           <div className="max-w-full">
               <img

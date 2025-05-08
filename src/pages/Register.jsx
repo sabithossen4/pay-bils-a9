@@ -1,7 +1,8 @@
 import React, { use, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContex } from '../provider/AuthProvider';
-import toast from 'react-hot-toast';
+import { toast } from 'react-toastify';
+
 
 const Register = () => {
   const [emailError,setEmailError] = useState("");
@@ -20,7 +21,7 @@ const Register = () => {
     const photo =form.photo.value;
     const email=form.email.value;
     const password =form.password.value;
-    console.log(name,photo,email,password);
+    // console.log(name,photo,email,password);
 
     if(password.length<6){
       setEmailError('Password should be more 5 character');

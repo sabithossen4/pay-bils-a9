@@ -4,14 +4,14 @@ import './index.css'
 import { RouterProvider } from 'react-router'
 import { router } from './router/router';
 import AuthProvider from './provider/AuthProvider';
-import { Toaster } from 'react-hot-toast';
+
+import { ToastContainer } from 'react-toastify';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <AuthProvider>
     <RouterProvider router={router} />
-    <Toaster position="top-right"
-  reverseOrder={false} />
+    <ToastContainer position="top-right" />
     </AuthProvider>
     
   </StrictMode>,

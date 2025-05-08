@@ -1,7 +1,8 @@
 import React, { use, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContex } from "../provider/AuthProvider";
-import toast from "react-hot-toast";
+import { toast } from "react-toastify";
+
 
 const Login = () => {
   const { signIn,googleSignIn } = use(AuthContex);
@@ -10,7 +11,7 @@ const Login = () => {
   const [emailError, setEmailError] = useState("");
 
   const location = useLocation();
-  console.log(location);
+  // console.log(location);
 
   const navigate = useNavigate();
 
@@ -39,7 +40,7 @@ const Login = () => {
     signIn(email, password)
       .then((result) => {
         const user = result.user;
-        console.log(user);
+        // console.log(user);
         navigate(`${location.state ? location.state : "/"}`);
         toast.success("Login Successfully");
       })
